@@ -1,0 +1,40 @@
+import java.util.Scanner;
+
+public class SistemaCinema {
+    public static void main(String[] args) {
+
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Digite sua idade: ");
+        int idade = scanner.nextInt();
+
+        System.out.println("Tem carteira de estudante? (true/false)");
+        boolean estudante = scanner.nextBoolean();
+
+        System.out.println("Hoje é dia de promoção? (true/false)");
+        boolean promocao = scanner.nextBoolean();
+
+        if (idade < 12) {
+            System.out.println("Entrada gratuita");
+        } 
+        else if (idade >= 60) {
+            System.out.println("Entrada gratuita (idoso)");
+        } 
+        else if (idade >= 12 && idade <= 17) {
+            if (estudante) {
+                System.out.println("Meia entrada (estudante)");
+            } else {
+                System.out.println("Entrada normal");
+            }
+        } 
+        else {
+            if (promocao) {
+                System.out.println("Meia entrada (promoção)");
+            } else {
+                System.out.println("Entrada normal");
+            }
+        }
+
+        scanner.close();
+    }
+}
